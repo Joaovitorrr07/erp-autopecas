@@ -11,6 +11,7 @@ from config.database import test_connection  # noqa: E402
 from views.cadastros_view import render_cadastros  # noqa: E402
 from views.compras_view import render_compras  # noqa: E402
 from views.estoque_view import render_estoque  # noqa: E402
+from views.financeiro_view import render_financeiro  # noqa: E402
 from views.os_view import render_os  # noqa: E402
 from views.vendas_view import render_vendas  # noqa: E402
 
@@ -66,12 +67,6 @@ def render_home() -> None:
                 st.write(description)
 
 
-def render_placeholder(module: str) -> None:
-    """Placeholder para módulos ainda não implementados."""
-    st.title(module)
-    st.info(f"🚧 O módulo **{module}** será implementado na próxima etapa.")
-
-
 def main() -> None:
     """Fluxo principal: autenticação, menu e roteamento de telas."""
     user = require_auth()
@@ -89,8 +84,8 @@ def main() -> None:
         render_vendas(user)
     elif choice == "Ordens de Serviço":
         render_os(user)
-    else:
-        render_placeholder(choice)
+    elif choice == "Financeiro":
+        render_financeiro(user)
 
 
 main()
