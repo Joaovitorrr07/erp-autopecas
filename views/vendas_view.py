@@ -1,7 +1,9 @@
 """Tela de Vendas: venda de balcão (carrinho) e histórico com cancelamento/estorno."""
 
 from __future__ import annotations
+from typing import Any
 
+import pandas as pd
 import streamlit as st
 
 from config.auth import AuthUser
@@ -25,8 +27,10 @@ _PREFIXO = "ven"
 _SEQ = "nova_venda"
 
 
-def _nome_cliente(nome: str | None) -> str:
-    return nome or "Balcão (sem cliente)"
+def _nome_cliente(nome: Any) -> str:
+    if nome is None or pd.isna(nome) or not str(nome).strip():
+        return "Cliente não identificado"
+    return str(nome).strip()
 
 
 # =====================================================================
