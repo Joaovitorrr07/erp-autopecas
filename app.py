@@ -8,6 +8,8 @@ st.set_page_config(page_title="AutoGestor ERP", page_icon="🔧", layout="wide")
 
 from config.auth import AuthUser, require_auth  # noqa: E402
 from config.database import test_connection  # noqa: E402
+from views.cadastros_view import render_cadastros  # noqa: E402
+from views.estoque_view import render_estoque  # noqa: E402
 
 MENU_OPTIONS: list[str] = [
     "Início",
@@ -34,7 +36,7 @@ def render_sidebar(user: AuthUser) -> str:
     with st.sidebar:
         st.markdown("## 🔧 AutoGestor ERP")
         st.markdown(f"**{user['name']}**  \n{user['email']}")
-        if st.button("Sair", use_container_width=True):
+        if st.button("Sair", width="stretch"):
             st.logout()
         st.divider()
         return st.radio("Navegação", MENU_OPTIONS, label_visibility="collapsed")
@@ -74,6 +76,10 @@ def main() -> None:
 
     if choice == "Início":
         render_home()
+    elif choice == "Cadastros":
+        render_cadastros(user)
+    elif choice == "Estoque":
+        render_estoque(user)
     else:
         render_placeholder(choice)
 
