@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from typing import Any, Literal
 
@@ -31,15 +32,15 @@ def brl(valor: float | int | None) -> str:
 
 
 def format_doc(doc: str | None) -> str:
-    """Aplica máscara de CPF (11 dígitos) ou CNPJ (14 dígitos)."""
-    if not doc:
+    """Formata CPF (11 dígitos) ou CNPJ (14 dígitos); retorna vazio se nulo."""
+    if doc is None or pd.isna(doc):
         return ""
-    if len(doc) == 11:
-        return f"{doc[:3]}.{doc[3:6]}.{doc[6:9]}-{doc[9:]}"
-    if len(doc) == 14:
-        return f"{doc[:2]}.{doc[2:5]}.{doc[5:8]}/{doc[8:12]}-{doc[12:]}"
-    return doc
-
+    digitos = re.sub(r"\D", "", str(doc))
+    if len(digitos) == 11:
+        return f"{digitos[:3]}.{digitos[3:6]}.{digitos[6:9]}-{digitos[9:]}"
+    if len(digitos) == 14:
+        return f"{digitos[:2]}.{digitos[2:5]}.{digitos[5:8]}/{digitos[8:12]}-{digitos[12:]}"
+    return str(doc).strip()
 
 def to_dataframe(
     rows: list[dict[str, Any]],
