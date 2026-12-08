@@ -88,6 +88,22 @@ def bloquear_produto(conn: PGConnection, produto_id: int) -> Row | None:
         return dict(row) if row else None
 
 
+def bloquear_produtos(conn: PGConnection, produto_ids: list[int]) -> list[Row]:
+    """Bloqueia várias linhas de produto (`FOR UPDATE`, ordenadas por id para evitar deadlock)."""
+    with conn.cursor(cursor_factory=RealDictCursor) as cur:
+        cur.execute(
+            """
+            SELECT id, sku, nome, estoque_atual, ativo
+              FROM produtos
+             WHERE id = ANY(%s)
+             ORDER BY id
+               FOR UPDATE
+            """,
+            (list(produto_ids),),
+        )
+        return [dict(row) for row in cur.fetchall()]
+
+
 def gravar_movimentacao(
     conn: PGConnection,
     produto_id: int,

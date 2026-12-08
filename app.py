@@ -9,7 +9,10 @@ st.set_page_config(page_title="AutoGestor ERP", page_icon="🔧", layout="wide")
 from config.auth import AuthUser, require_auth  # noqa: E402
 from config.database import test_connection  # noqa: E402
 from views.cadastros_view import render_cadastros  # noqa: E402
+from views.compras_view import render_compras  # noqa: E402
 from views.estoque_view import render_estoque  # noqa: E402
+from views.os_view import render_os  # noqa: E402
+from views.vendas_view import render_vendas  # noqa: E402
 
 MENU_OPTIONS: list[str] = [
     "Início",
@@ -80,6 +83,12 @@ def main() -> None:
         render_cadastros(user)
     elif choice == "Estoque":
         render_estoque(user)
+    elif choice == "Compras":
+        render_compras(user)
+    elif choice == "Vendas":
+        render_vendas(user)
+    elif choice == "Ordens de Serviço":
+        render_os(user)
     else:
         render_placeholder(choice)
 
